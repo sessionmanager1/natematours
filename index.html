@@ -100,7 +100,9 @@ header.scrolled{
   padding: 1rem 6vw;
   box-shadow: 0 1px 0 var(--line);
 }
-.logo{font-family:var(--serif); font-size:1.5rem; letter-spacing:.04em; color:var(--charcoal);}
+.logo{font-family:var(--serif); font-size:1.5rem; letter-spacing:.04em; color:var(--charcoal); display:flex; align-items:center;}
+.logo img{height:46px; width:auto; display:block; filter: drop-shadow(0 2px 10px rgba(0,0,0,.4)); transition: height .4s ease, filter .4s ease;}
+header.scrolled .logo img{height:38px; filter:none;}
 header.scrolled .logo, .hero .logo{color: inherit;}
 .logo span{color:var(--gold-deep);}
 header:not(.scrolled) .logo{color:#fff;}
@@ -147,17 +149,24 @@ header.scrolled .hamburger span{background:var(--charcoal);}
   position:relative; height:100vh; min-height:640px; display:flex; align-items:flex-end;
   overflow:hidden; color:#fff;
 }
-.hero-slides{position:absolute; inset:0;}
+.hero-slides{position:absolute; inset:0; overflow:hidden;}
 .hero-slide{
   position:absolute; inset:0; background-size:cover; background-position:center;
-  opacity:0; transform:scale(1.08); transition: opacity 1.8s ease;
-  animation: kenburns 16s ease-in-out infinite;
+  transform: translateX(100%) scale(1.06);
+  transition: transform 1.4s cubic-bezier(.76,0,.24,1);
+  will-change: transform;
 }
-.hero-slide.active{opacity:1;}
+.hero-slide.active{
+  transform: translateX(0) scale(1);
+  transition: transform 1.4s cubic-bezier(.76,0,.24,1);
+  animation: kenburns 9s ease-in-out .1s forwards;
+}
+.hero-slide.leaving{
+  transform: translateX(-100%) scale(1.06);
+}
 @keyframes kenburns{
-  0%{transform:scale(1.02) translate(0,0);}
-  50%{transform:scale(1.12) translate(-1%, -1%);}
-  100%{transform:scale(1.02) translate(0,0);}
+  0%{transform: translateX(0) scale(1);}
+  100%{transform: translateX(0) scale(1.07);}
 }
 .hero::after{
   content:""; position:absolute; inset:0;
@@ -238,9 +247,23 @@ header.scrolled .hamburger span{background:var(--charcoal);}
 .pkg-price span{font-size:.7rem; font-family:var(--sans); color:var(--charcoal-soft); text-transform:uppercase;}
 .pkg-card.featured .pkg-price span{color:#B8B0A0;}
 
+/* ============ BALLOON SAFARI SHOWCASE ============ */
+.balloon{position:relative; height:640px; overflow:hidden; display:flex; align-items:center;}
+.balloon-bg{position:absolute; inset:0; background-size:cover; background-position:center; transform:scale(1.02);}
+.balloon::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(15,13,10,.88) 0%, rgba(15,13,10,.55) 42%, rgba(15,13,10,.15) 75%);}
+.balloon-content{position:relative; z-index:2; color:#fff; max-width:560px;}
+.balloon-content .eyebrow{color:var(--gold-pale);} .balloon-content .eyebrow::before{background:var(--gold-pale);}
+.balloon-content h2{font-size:clamp(2rem,4vw,3.2rem); font-weight:400; margin:1rem 0 1.2rem;}
+.balloon-content p{color:#E7E2D6; line-height:1.8; font-weight:300; margin-bottom:1.6rem; font-size:1.02rem;}
+.balloon-facts{display:flex; gap:2.2rem; margin-bottom:2.2rem; flex-wrap:wrap;}
+.balloon-facts div strong{display:block; font-family:var(--serif); font-size:1.5rem; color:var(--gold-pale); font-weight:500;}
+.balloon-facts div span{font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; color:#C9C3B4;}
+.balloon .btn{border-color:var(--gold); color:var(--gold);}
+.balloon .btn:hover{background:var(--gold); color:var(--charcoal);}
+
 /* ============ WHY US ============ */
 .why-grid{display:grid; gap:2.4rem; margin-top:3rem;}
-@media(min-width:820px){ .why-grid{grid-template-columns:repeat(4,1fr);} }
+@media(min-width:820px){ .why-grid{grid-template-columns:repeat(3,1fr);} }
 .why-item .num{font-family:var(--serif); font-size:2.4rem; color:var(--gold-pale); -webkit-text-stroke:1px var(--gold-deep); color:transparent;}
 .why-item h4{font-size:1.15rem; margin:.6rem 0 .6rem; font-weight:500;}
 .why-item p{color:var(--charcoal-soft); font-size:.92rem; line-height:1.7; font-weight:300;}
@@ -358,6 +381,7 @@ footer{background:var(--charcoal); color:#D8D2C4; padding: 5rem 6vw 2rem;}
 .footer-grid{display:grid; gap:3rem;}
 @media(min-width:820px){ .footer-grid{grid-template-columns:1.4fr 1fr 1fr 1fr;} }
 footer .logo{color:#fff;}
+footer .logo img{height:50px; filter:none;}
 footer p.about{margin-top:1.2rem; font-size:.88rem; line-height:1.75; color:#B8B0A0; font-weight:300; max-width:36ch;}
 footer h5{font-size:.75rem; text-transform:uppercase; letter-spacing:.14em; color:var(--gold-pale); margin-bottom:1.4rem;}
 footer ul li{margin-bottom:.8rem;}
@@ -421,7 +445,7 @@ footer ul a:hover{color:var(--gold-pale);}
 
 <!-- Header -->
 <header id="site-header">
-  <a href="#" class="logo">NATEMA <span>TOURS</span></a>
+  <a href="#" class="logo"><img src="https://i.ibb.co/1tzD06CC/file-0000000026e081f4895c294b9a46f72d.png" alt="NATEMA TOURS"></a>
   <nav class="primary">
     <a href="#destinations">Destinations</a>
     <a href="#packages">Packages</a>
@@ -526,6 +550,22 @@ footer ul a:hover{color:var(--gold-pale);}
   </div>
 </section>
 
+<!-- BALLOON SAFARI SHOWCASE -->
+<section class="balloon" id="balloon-safari">
+  <div class="balloon-bg" style="background-image:url('https://i.ibb.co/0jkKfFGG/8191f80ccd303e39ae8af1c144748b00.jpg');"></div>
+  <div class="wrap balloon-content reveal">
+    <p class="eyebrow">Signature Experience</p>
+    <h2>Sunrise hot air balloon safaris</h2>
+    <p>Lift off before dawn over the Maasai Mara and drift in silence above herds of elephant, giraffe and — in migration season — the great crossing itself. Champagne breakfast on landing, included.</p>
+    <div class="balloon-facts">
+      <div><strong>45–60</strong><span>Minutes Airborne</span></div>
+      <div><strong>05:30</strong><span>Sunrise Departure</span></div>
+      <div><strong>1,000ft</strong><span>Peak Altitude</span></div>
+    </div>
+    <a href="#booking" class="btn" data-dest="Maasai Mara National Reserve">Book a Balloon Safari</a>
+  </div>
+</section>
+
 <!-- WHY CHOOSE US -->
 <section class="section sand" id="why">
   <div class="wrap">
@@ -533,9 +573,8 @@ footer ul a:hover{color:var(--gold-pale);}
     <h2 class="center" style="font-size:clamp(2rem,3.6vw,3rem); font-weight:400; margin-top:1rem;">The Natema difference</h2>
     <div class="why-grid">
       <div class="why-item reveal"><p class="num">01</p><h4>Local, Not Franchised</h4><p>Kenyan-run and Mara-based — our guides grew up reading these plains.</p></div>
-      <div class="why-item reveal"><p class="num">02</p><h4>Small Groups Only</h4><p>Private vehicles and intimate camps, never a convoy of minibuses.</p></div>
-      <div class="why-item reveal"><p class="num">03</p><h4>Conservation-Minded</h4><p>We work with conservancies that reinvest in wildlife and communities.</p></div>
-      <div class="why-item reveal"><p class="num">04</p><h4>Always Reachable</h4><p>One WhatsApp line, one guide, from enquiry to airport drop-off.</p></div>
+      <div class="why-item reveal"><p class="num">02</p><h4>Conservation-Minded</h4><p>We work with conservancies that reinvest in wildlife and communities.</p></div>
+      <div class="why-item reveal"><p class="num">03</p><h4>Always Reachable</h4><p>One WhatsApp line, one guide, from enquiry to airport drop-off.</p></div>
     </div>
   </div>
 </section>
@@ -630,7 +669,7 @@ footer ul a:hover{color:var(--gold-pale);}
 <footer>
   <div class="wrap footer-grid">
     <div>
-      <a href="#" class="logo">NATEMA <span>TOURS</span></a>
+      <a href="#" class="logo"><img src="https://i.ibb.co/1tzD06CC/file-0000000026e081f4895c294b9a46f72d.png" alt="NATEMA TOURS"></a>
       <p class="about">Bespoke safaris across Kenya and Tanzania — quietly arranged, deeply guided, built around the wild rather than the schedule.</p>
     </div>
     <div>
@@ -678,8 +717,10 @@ const IMAGES = [
   "https://i.ibb.co/BV0v51NR/IMG-20260804-WA0004.jpg",
   "https://i.ibb.co/hFRHR57n/IMG-20260804-WA0003.jpg",
   "https://i.ibb.co/RpMZcjwR/IMG-20260804-WA0002.jpg",
-  "https://i.ibb.co/hxMXXVMs/IMG-20260804-WA0001.jpg"
+  "https://i.ibb.co/hxMXXVMs/IMG-20260804-WA0001.jpg",
+  "https://i.ibb.co/0jkKfFGG/8191f80ccd303e39ae8af1c144748b00.jpg"
 ];
+const BALLOON_IMAGE = IMAGES[9];
 
 const DESTINATIONS = [
   {
@@ -689,7 +730,7 @@ const DESTINATIONS = [
     wildlife:"Lion, leopard, elephant, buffalo, rhino, and — July to October — the wildebeest and zebra migration crossing the Mara River.",
     accommodation:"Luxury tented camps and lodges along the river and conservancy edges.",
     activities:"Dawn and dusk game drives, hot air balloon safaris, guided walks, cultural village visits.",
-    images:[IMAGES[0],IMAGES[1],IMAGES[2]]
+    images:[IMAGES[9],IMAGES[0],IMAGES[1],IMAGES[2]]
   },
   {
     slug:"amboseli", name:"Amboseli National Park", tag:"Beneath Kilimanjaro",
@@ -807,7 +848,20 @@ heroImgs.forEach((src,i)=>{
 });
 let heroIndex = 0;
 function showHero(i){
-  document.querySelectorAll('.hero-slide').forEach((s,idx)=>s.classList.toggle('active', idx===i));
+  if(i === heroIndex) return;
+  const slides = document.querySelectorAll('.hero-slide');
+  slides.forEach((s, idx) => {
+    if(idx === heroIndex){
+      s.classList.remove('active');
+      s.classList.add('leaving');
+      setTimeout(()=> s.classList.remove('leaving'), 1500);
+    } else if(idx === i){
+      s.classList.remove('leaving');
+      s.classList.add('active');
+    } else {
+      s.classList.remove('active','leaving');
+    }
+  });
   document.querySelectorAll('.hero-dots button').forEach((d,idx)=>d.classList.toggle('active', idx===i));
   heroIndex = i;
 }
