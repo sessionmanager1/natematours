@@ -364,31 +364,64 @@ header.scrolled .hamburger span{background:var(--charcoal);}
 #lightbox .lb-cap{position:absolute; bottom:2rem; color:var(--gold-pale); font-size:.75rem; letter-spacing:.14em; text-transform:uppercase;}
 
 /* ============ BOOKING ============ */
-.booking-panel{background:var(--charcoal); color:#fff; padding: 5rem 6vw; position:relative; overflow:hidden;}
+.booking-panel{background:var(--charcoal); color:#fff; padding: 3rem 6vw 6rem; position:relative; overflow:hidden;}
 .booking-panel::before{
   content:""; position:absolute; inset:0; opacity:.14; background-size:cover; background-position:center;
   background-image:url('https://i.ibb.co/mCRXgSf0/IMG-20260804-WA0008.jpg');
 }
 .booking-inner{position:relative; z-index:2; max-width:1000px; margin:0 auto;}
-.booking-panel .eyebrow{color:var(--gold-pale); justify-content:center;}
-.booking-panel .eyebrow::before{background:var(--gold-pale);}
-.booking-panel h2{text-align:center; font-size:clamp(2rem,3.6vw,3rem); font-weight:400; margin:1rem 0 3rem;}
+.booking-card{
+  background: linear-gradient(180deg, var(--ivory) 0%, var(--sand) 100%);
+  color: var(--charcoal);
+  border-radius: 28px;
+  padding: clamp(2.4rem,4vw,4rem) clamp(1.6rem,5vw,4.2rem);
+  margin-top: -8rem;
+  box-shadow: 0 34px 70px -22px rgba(10,9,7,.55), 0 0 0 1px rgba(198,161,91,.28);
+  animation: bookFloat 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes bookFloat{
+  0%,100%{ transform: translateY(0); box-shadow: 0 34px 70px -22px rgba(10,9,7,.55), 0 0 0 1px rgba(198,161,91,.28); }
+  50%{ transform: translateY(-16px); box-shadow: 0 46px 90px -22px rgba(10,9,7,.4), 0 0 0 1px rgba(198,161,91,.4); }
+}
+@media(max-width:700px){ .booking-card{ margin-top:-3.5rem; padding: 2.1rem 1.4rem; border-radius:20px; } }
+.booking-card .eyebrow{color:var(--gold-deep); justify-content:center;}
+.booking-card .eyebrow::before{background:var(--gold-deep);}
+.booking-card h2{text-align:center; font-size:clamp(2rem,3.6vw,3rem); font-weight:400; margin:1rem 0 3rem; color:var(--charcoal);}
 form.book-form{display:grid; grid-template-columns:1fr; gap:1.3rem;}
 @media(min-width:760px){ form.book-form{grid-template-columns:1fr 1fr;} }
-.field{display:flex; flex-direction:column; gap:.5rem;}
-.field.full{grid-column:1/-1;}
-.field label{font-size:.7rem; text-transform:uppercase; letter-spacing:.12em; color:#C9C3B4;}
-.field input, .field select, .field textarea{
-  background:transparent; border:none; border-bottom:1px solid rgba(255,255,255,.28);
-  color:#fff; padding:.7em .1em; font-family:var(--sans); font-size:.95rem; font-weight:300;
+.field{
+  display:flex; flex-direction:column; gap:.5rem;
+  opacity:0; transform:translateY(16px);
+  transition: opacity .6s ease, transform .6s ease, border-color .3s ease;
 }
-.field input::placeholder, .field textarea::placeholder{color:#8a8477;}
-.field input:focus, .field select:focus, .field textarea:focus{outline:none; border-color:var(--gold);}
+.booking-inner.in .field{opacity:1; transform:none;}
+.field:nth-child(1){transition-delay:.05s;}
+.field:nth-child(2){transition-delay:.1s;}
+.field:nth-child(3){transition-delay:.15s;}
+.field:nth-child(4){transition-delay:.2s;}
+.field:nth-child(5){transition-delay:.25s;}
+.field:nth-child(6){transition-delay:.3s;}
+.field:nth-child(7){transition-delay:.35s;}
+.field:nth-child(8){transition-delay:.4s;}
+.field:nth-child(9){transition-delay:.45s;}
+.field:nth-child(10){transition-delay:.5s;}
+.field.full{grid-column:1/-1;}
+.field label{font-size:.7rem; text-transform:uppercase; letter-spacing:.12em; color:var(--charcoal-soft);}
+.field input, .field select, .field textarea{
+  background:transparent; border:none; border-bottom:1px solid var(--line);
+  color:var(--charcoal); padding:.7em .1em; font-family:var(--sans); font-size:.95rem; font-weight:300;
+  transition: border-color .3s ease, transform .25s ease;
+}
+.field input::placeholder, .field textarea::placeholder{color:#9c9585;}
+.field input:focus, .field select:focus, .field textarea:focus{outline:none; border-color:var(--gold); transform:translateY(-2px);}
 .field select option{color:#000;}
-.book-form .submit-row{grid-column:1/-1; margin-top:1rem; display:flex; justify-content:center;}
-.book-form .btn{border-color:var(--gold); color:var(--gold);}
-.book-form .btn:hover{background:var(--gold); color:var(--charcoal);}
-#book-status{grid-column:1/-1; text-align:center; font-size:.85rem; color:var(--gold-pale); min-height:1.2em;}
+.book-form .submit-row{grid-column:1/-1; margin-top:1rem; display:flex; justify-content:center; opacity:0; transform:translateY(16px); transition: opacity .6s ease .55s, transform .6s ease .55s;}
+.booking-inner.in .submit-row{opacity:1; transform:none;}
+.book-form .btn{border-color:var(--gold-deep); color:var(--gold-deep); transition: all .3s ease, transform .25s ease, box-shadow .3s ease;}
+.book-form .btn:hover{background:var(--gold-deep); color:#fff; transform:translateY(-3px); box-shadow: 0 14px 28px -12px rgba(140,109,47,.55);}
+.book-form .btn:active{transform:translateY(-1px);}
+#book-status{grid-column:1/-1; text-align:center; font-size:.85rem; color:var(--gold-deep); min-height:1.2em;}
 
 /* ============ CONTACT ============ */
 .contact-grid{display:grid; gap:3rem;}
@@ -665,6 +698,7 @@ footer ul a:hover{color:var(--gold-pale);}
 <!-- BOOKING -->
 <section class="booking-panel" id="booking">
   <div class="booking-inner reveal">
+    <div class="booking-card">
     <p class="eyebrow">Enquiry &amp; Booking</p>
     <h2>Tell us about your safari</h2>
     <form class="book-form" id="book-form">
@@ -686,6 +720,7 @@ footer ul a:hover{color:var(--gold-pale);}
       <div class="submit-row"><button type="submit" class="btn">Send Enquiry</button></div>
       <p id="book-status"></p>
     </form>
+    </div>
   </div>
 </section>
 
